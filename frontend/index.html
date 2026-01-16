@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatApp - Discord Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login/Signup Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <h1>Disco</h1>
+            <p>Welcome to Disco - Chat with servers and friends</p>
+            <div class="login-form">
+                <input type="text" id="username-input" placeholder="Enter your username" maxlength="20">
+                <button id="join-btn" onclick="joinChat()">Join Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Chat App -->
+    <div id="chat-screen" class="screen">
+        <div class="container">
+            <!-- Sidebar - Servers -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>ChatApp</h2>
+                    <button id="create-server-btn" class="icon-btn" title="Create Server">+</button>
+                </div>
+                <div class="servers-list" id="servers-list">
+                    <!-- Servers will be loaded here -->
+                </div>
+                <div class="sidebar-footer">
+                    <button id="direct-messages-btn" class="dm-btn">💬 Direct Messages</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Channels -->
+                <div class="channels-panel">
+                    <div class="channels-header" id="channels-header">
+                        <h3 id="server-name">Select a server</h3>
+                        <button id="create-channel-btn" class="icon-btn" title="Create Channel">+</button>
+                    </div>
+                    <div class="channels-list" id="channels-list">
+                        <!-- Channels will be loaded here -->
+                    </div>
+                    <div class="dm-list" id="dm-list" style="display: none;">
+                        <h4>Direct Messages</h4>
+                        <div id="dm-users" class="dm-users">
+                            <!-- DM users will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Area -->
+                <div class="chat-area">
+                    <div class="chat-header" id="chat-header">
+                        <h2 id="channel-name">Welcome</h2>
+                        <div class="online-users" id="online-users">
+                            <!-- Online users will be shown here -->
+                        </div>
+                    </div>
+
+                    <div class="messages-container" id="messages-container">
+                        <div class="welcome-message">
+                            <h2>Welcome to ChatApp! 👋</h2>
+                            <p>Select a server or channel to start chatting</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <input 
+                            type="text" 
+                            id="message-input" 
+                            placeholder="Type a message..." 
+                            onkeypress="handleKeyPress(event)"
+                            disabled
+                        >
+                        <button id="send-btn" onclick="sendMessage()" disabled>Send</button>
+                    </div>
+                </div>
+
+                <!-- User Info -->
+                <div class="user-panel">
+                    <div class="user-info" id="user-info">
+                        <div class="username" id="current-username">User</div>
+                        <button id="logout-btn" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Create Server Modal -->
+    <div id="create-server-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create a New Server</h2>
+                <button class="close-btn" onclick="closeModal('create-server-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input 
+                    type="text" 
+                    id="new-server-name" 
+                    placeholder="Server name (e.g., Gaming Squad)" 
+                    maxlength="30"
+                    onkeypress="if(event.key === 'Enter') createServer()"
+                >
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('create-server-modal')" class="btn-cancel">Cancel</button>
+                <button onclick="createServer()" class="btn-primary">Create Server</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Channel Modal -->
+    <div id="create-channel-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create a New Channel</h2>
+                <button class="close-btn" onclick="closeModal('create-channel-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input 
+                    type="text" 
+                    id="new-channel-name" 
+                    placeholder="Channel name (e.g., general)" 
+                    maxlength="30"
+                    onkeypress="if(event.key === 'Enter') createChannel()"
+                >
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('create-channel-modal')" class="btn-cancel">Cancel</button>
+                <button onclick="createChannel()" class="btn-primary">Create Channel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start DM Modal -->
+    <div id="start-dm-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Start Direct Message</h2>
+                <button class="close-btn" onclick="closeModal('start-dm-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="users-list" class="users-list">
+                    <!-- Users will be listed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
